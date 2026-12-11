@@ -1,0 +1,33 @@
+name: RTL Simulation & Lint CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog & Verilator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog verilator
+
+      - name: Verilator RTL Lint Check
+        run: |
+          verilator --lint-only -Wall -Irtl \
+            rtl/ahb_slave_if.v \
+            rtl/apb_addr_decoder.v \
+            rtl/apb_fsm.v \
+            rtl/ahb2apb.v \
+            --top-module ahb2apb
+
+      - name: Run Self-Checking AMBA3 Testbench
+        run: |
+          chmod +x scripts/run_sim.sh
+          ./scripts/run_sim.sh
