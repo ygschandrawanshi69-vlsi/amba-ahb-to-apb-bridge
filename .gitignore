@@ -1,0 +1,14 @@
+# Simulation artifacts
+sim_build/
+*.vcd
+*.vvp
+*.log
+*.pb
+*.jou
+*.wdb
+xsim.dir/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
